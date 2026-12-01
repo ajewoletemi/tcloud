@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tcloud - Cloud Servers, Done Right</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{background:#050a1f;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:#070d2a;position:sticky;top:0;z-index:10}
+.logo{font-size:26px;font-weight:900} .logo span{color:#00d4ff}
+nav a{color:#ccc;text-decoration:none;margin:0 14px;font-size:14px}
+.btn{background:#00d4ff;color:#000;padding:11px 20px;border-radius:999px;font-weight:800;border:none;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-outline{background:transparent;color:#fff;border:1px solid #333;padding:11px 20px;border-radius:999px;cursor:pointer}
+.hero{text-align:center;padding:70px 5% 30px}
+.hero h1{font-size:48px;line-height:1.1} .hero h1 span{color:#00d4ff}
+.hero p{color:#aab;margin:18px auto;max-width:650px;line-height:1.6}
+.badges span{background:#0e1a45;padding:8px 14px;border-radius:999px;font-size:13px;margin:4px;display:inline-block}
+section{padding:40px 5%}
+h2{text-align:center;font-size:32px;margin-bottom:8px} .sub{text-align:center;color:#aab;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:#0b1438;border:1px solid #1e2f66;border-radius:18px;padding:22px;position:relative}
+.card.pop{border:2px solid #00d4ff;box-shadow:0 0 30px #00d4ff33}
+.pop-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#00d4ff;color:#000;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px}
+.card h3{font-size:20px} .card .use{color:#aab;font-size:13px;margin:6px 0 12px}
+.price{font-size:34px;font-weight:900} .price small{font-size:14px;color:#aab;text-decoration:line-through}
+.promo{color:#00d4ff;font-size:13px;margin:4px 0 12px}
+.card ul{list-style:none;color:#cdd;font-size:14px;line-height:1.9;margin-bottom:16px}
+.card ul li:before{content:"✓ ";color:#00d4ff}
+.card .btn{width:100%;text-align:center}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.feat{background:#0b1438;padding:20px;border-radius:16px}
+/* Dashboard */
+#dashboard{display:none}
+.dash-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:20px 0}
+.stat{background:#0b1438;padding:18px;border-radius:16px} .stat b{font-size:26px}
+.server{background:#0b1438;border:1px solid #1e2f66;border-radius:16px;padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block} .on{background:#00ff88} .off{background:#ff4444}
+select,input{padding:11px;border-radius:10px;border:1px solid #333;background:#0b1438;color:#fff;width:100%;margin:8px 0}
+.modal{background:#0b1438;border:1px solid #1e2f66;border-radius:18px;padding:22px;margin:20px 0}
+footer{text-align:center;padding:30px;color:#777;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:34px} nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">T<span>cloud</span></div>
+<nav><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('home')">Pricing</a><a href="#" onclick="showPage('dashboard')">Dashboard</a></nav>
+<div><button class="btn-outline" onclick="showPage('dashboard')">Login</button> <button class="btn" onclick="showPage('dashboard')">Dashboard →</button></div>
+</header>
+
+<!-- HOME + PRICING -->
+<div id="home">
+<div class="hero">
+<h1>Cloud Servers, Done Right.<br><span>From $2.98/mo, in 60 seconds.</span></h1>
+<p>AMD EPYC, pure NVMe, 40 Gbps uplink, dedicated IPv4. 13 regions across 4 continents. 99.95% uptime SLA. 14-day money-back.</p>
+<div><button class="btn" onclick="showPage('dashboard')">Deploy Now →</button> <button class="btn-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Pricing</button></div>
+<div class="badges" style="margin-top:20px"><span>⚡ 60s Deploy</span><span>🌍 13 Regions</span><span>💾 NVMe</span><span>🛡️ 99.95% Uptime</span></div>
+</div>
+
+<section id="pricing">
+<h2>Pay for what you use. That's it.</h2>
+<p class="sub">Hourly, monthly, or yearly. No egress fees. No commitments. Tcloud Pricing - 20% above Cloudzy base.</p>
+<div class="grid" id="plans"></div>
+</section>
+
+<section>
+<h2>Why Tcloud?</h2>
+<div class="features" style="margin-top:20px">
+<div class="feat"><h3>⚡ 60s Provisioning</h3><p style="color:#aab;font-size:14px;margin-top:8px">Your server is live in 60 seconds, not hours.</p></div>
+<div class="feat"><h3>💪 AMD EPYC + DDR5</h3><p style="color:#aab;font-size:14px;margin-top:8px">Pure NVMe + 40 Gbps uplink on every plan.</p></div>
+<div class="feat"><h3>🌍 13 Global Regions</h3><p style="color:#aab;font-size:14px;margin-top:8px">USA, Germany, Netherlands, Singapore, UK, France & more.</p></div>
+<div class="feat"><h3>🛡️ 14-Day Money-Back</h3><p style="color:#aab;font-size:14px;margin-top:8px">Try risk-free. Full refund if you don't love it.</p></div>
+</div>
+</section>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+<section>
+<div class="dash-head"><div><h2 style="text-align:left">Live Dashboard 👋</h2><p style="color:#aab">Welcome back, Temi • <span style="color:#00ff88">● All Systems Operational</span></p></div><button class="btn" onclick="document.getElementById('deployBox').style.display='block'">+ Deploy New Server</button></div>
+
+<div class="stat-grid">
+<div class="stat"><div style="color:#aab">Balance</div><b id="balance">$124.50</b><div style="color:#00d4ff;font-size:13px">+ Add Funds</div></div>
+<div class="stat"><div style="color:#aab">Active Servers</div><b id="serverCount">3</b><div style="color:#aab;font-size:13px">2 Running • 1 Stopped</div></div>
+<div class="stat"><div style="color:#aab">Avg CPU</div><b id="cpuStat">42%</b><div style="color:#aab;font-size:13px">Live • Updates every 2s</div></div>
+<div class="stat"><div style="color:#aab">Bandwidth Used</div><b>1.2 TB</b><div style="color:#aab;font-size:13px">of 12 TB</div></div>
+</div>
+
+<div id="deployBox" class="modal" style="display:none">
+<h3>Deploy New Server</h3>
+<label>Choose Plan</label><select id="planSelect"></select>
+<label>Location</label><select id="locSelect"><option>USA - New York</option><option>Germany - Frankfurt</option><option>Netherlands - Amsterdam</option><option>Singapore</option><option>UK - London</option><option>France - Paris</option><option>Canada - Toronto</option></select>
+<label>OS</label><select id="osSelect"><option>Ubuntu 24.04</option><option>Debian 12</option><option>AlmaLinux 9</option><option>Rocky Linux 9</option><option>Windows Server 2022</option></select>
+<button class="btn" style="margin-top:10px" onclick="deployServer()">Deploy Server — Pay Now →</button>
+</div>
+
+<h3 style="margin:18px 0">Your Servers</h3>
+<div id="serverList"></div>
+
+<div class="modal">
+<h3>💳 Add Funds</h3>
+<p style="color:#aab;font-size:14px">Pay with Card, Paystack, Flutterwave or Crypto.</p>
+<input id="fundAmount" type="number" placeholder="Amount e.g. 50">
+<button class="btn" onclick="addFunds()">Add Funds</button>
+</div>
+</section>
+</div>
+
+<footer>Tcloud © 2026 • 13 Regions • 99.95% Uptime • support@tcloud.com<br>Cloud Servers, Done Right.</footer>
+
+<script>
+const plans=[
+{name:"512 MB",use:"Sandbox • Side projects",regular:5.94,promo:2.98,cpu:"1 vCPU @ EPYC",ram:"512 MB DDR5",disk:"20 GB NVMe",bw:"1 TB • 40 Gbps"},
+{name:"1 GB",use:"Solo dev • Lightweight apps",regular:8.34,promo:4.18,cpu:"1 vCPU @ EPYC",ram:"1 GB DDR5",disk:"25 GB NVMe",bw:"1 TB • 40 Gbps"},
+{name:"2 GB",use:"Small team • Production apps",regular:17.94,promo:8.98,cpu:"1 vCPU @ EPYC",ram:"2 GB DDR5",disk:"60 GB NVMe",bw:"3 TB • 40 Gbps"},
+{name:"4 GB",use:"Active workload • Default pick",regular:34.74,promo:17.38,cpu:"2 vCPU @ EPYC",ram:"4 GB DDR5",disk:"120 GB NVMe",bw:"5 TB • 40 Gbps",pop:true},
+{name:"8 GB",use:"Production • Heavier traffic",regular:63.54,promo:31.78,cpu:"4 vCPU @ EPYC",ram:"8 GB DDR5",disk:"240 GB NVMe",bw:"7 TB • 40 Gbps"},
+{name:"12 GB",use:"Growing business",regular:83.94,promo:41.98,cpu:"6 vCPU @ EPYC",ram:"12 GB DDR5",disk:"360 GB NVMe",bw:"9 TB • 40 Gbps"},
+{name:"16 GB",use:"High traffic apps",regular:119.94,promo:59.98,cpu:"8 vCPU @ EPYC",ram:"16 GB DDR5",disk:"480 GB NVMe",bw:"12 TB • 40 Gbps"},
+{name:"24 GB",use:"Enterprise workload",regular:167.94,promo:83.98,cpu:"12 vCPU @ EPYC",ram:"24 GB DDR5",disk:"720 GB NVMe",bw:"15 TB • 40 Gbps"},
+{name:"32 GB",use:"Heavy DB / AI",regular:263.94,promo:132.00,cpu:"16 vCPU @ EPYC",ram:"32 GB DDR5",disk:"960 GB NVMe",bw:"20 TB • 40 Gbps"},
+{name:"64 GB",use:"Maximum power",regular:479.94,promo:240.00,cpu:"32 vCPU @ EPYC",ram:"64 GB DDR5",disk:"1920 GB NVMe",bw:"30 TB • 40 Gbps"},
+];
+let balance=124.50;
+let servers=[
+{id:1,name:"tcloud-web-01",plan:"4 GB",ip:"185.22.101.14",loc:"Germany - Frankfurt",os:"Ubuntu 24.04",status:"Running",cpu:42},
+{id:2,name:"tcloud-bot-01",plan:"2 GB",ip:"45.12.88.201",loc:"USA - New York",os:"Debian 12",status:"Running",cpu:28},
+{id:3,name:"tcloud-db-01",plan:"8 GB",ip:"103.44.90.77",loc:"Singapore",os:"Ubuntu 24.04",status:"Stopped",cpu:0},
+];
+function renderPlans(){
+document.getElementById('plans').innerHTML=plans.map((p,i)=>`
+<div class="card ${p.pop?'pop':''}">${p.pop?'<div class="pop-tag">MOST POPULAR</div>':''}
+<h3>${p.name} DDR5</h3><div class="use">${p.use}</div>
+<div class="price">$${p.promo.toFixed(2)}<small>/mo</small></div>
+<div class="promo">$${p.regular.toFixed(2)}/mo regular • Save 50% first month</div>
+<ul><li>${p.cpu}</li><li>${p.ram}</li><li>${p.disk}</li><li>${p.bw}</li><li>Dedicated IPv4 + IPv6</li><li>Root SSH • KVM</li></ul>
+<button class="btn" onclick="buyPlan(${i})">Deploy Now →</button><p style="text-align:center;color:#777;font-size:12px;margin-top:8px">14-day money-back</p></div>`).join('');
+document.getElementById('planSelect').innerHTML=plans.map((p,i)=>`<option value="${i}">${p.name} - $${p.promo.toFixed(2)}/mo (Reg $${p.regular.toFixed(2)})</option>`).join('');
+}
+function renderServers(){
+document.getElementById('serverList').innerHTML=servers.map(s=>`
+<div class="server"><div><b>${s.name}</b> <span class="dot ${s.status==='Running'?'on':'off'}"></span> ${s.status}<br><span style="color:#aab;font-size:13px">${s.plan} • ${s.os} • ${s.loc} • IP: ${s.ip} • CPU: ${s.cpu}%</span></div>
+<div><button class="btn-outline" onclick="toggleServer(${s.id})">${s.status==='Running'?'Stop':'Start'}</button> <button class="btn-outline" onclick="restartServer(${s.id})">Restart</button></div></div>`).join('');
+document.getElementById('serverCount').innerText=servers.length;
+document.getElementById('balance').innerText='$'+balance.toFixed(2);
+}
+function showPage(p){
+document.getElementById('home').style.display=p==='home'?'block':'none';
+document.getElementById('dashboard').style.display=p==='dashboard'?'block':'none';
+window.scrollTo(0,0);
+}
+function buyPlan(i){
+alert('You selected Tcloud '+plans[i].name+' - $'+plans[i].promo.toFixed(2)+'/mo first month (Regular $'+plans[i].regular.toFixed(2)+')\n\nGoing to Dashboard to complete deploy...');
+showPage('dashboard'); document.getElementById('deployBox').style.display='block'; document.getElementById('planSelect').value=i;
+}
+function deployServer(){
+const idx=document.getElementById('planSelect').value; const p=plans[idx];
+if(balance < p.promo){alert('Not enough balance! Please Add Funds first.'); return;}
+balance-=p.promo;
+const loc=document.getElementById('locSelect').value; const os=document.getElementById('osSelect').value;
+const ip='185.'+Math.floor(Math.random()*200)+'.'+Math.floor(Math.random()*200)+'.'+Math.floor(Math.random()*200);
+servers.push({id:Date.now(),name:'tcloud-new-'+(servers.length+1),plan:p.name,ip:ip,loc:loc,os:os,status:'Running',cpu:12});
+renderServers(); alert('✅ Success! Your '+p.name+' server is deploying in '+loc+'\nIP: '+ip+'\nIt will be live in 60 seconds.');
+document.getElementById('deployBox').style.display='none';
+}
+function toggleServer(id){const s=servers.find(x=>x.id===id); s.status=s.status==='Running'?'Stopped':'Running'; s.cpu=s.status==='Running'?Math.floor(Math.random()*60)+10:0; renderServers();}
+function restartServer(id){alert('Restarting server... It will be back in 30 seconds.');}
+function addFunds(){const v=parseFloat(document.getElementById('fundAmount').value); if(!v||v<=0){alert('Enter amount');return;} balance+=v; renderServers(); alert('✅ $'+v.toFixed(2)+' added! New balance: $'+balance.toFixed(2));}
+setInterval(()=>{servers.forEach(s=>{if(s.status==='Running') s.cpu=Math.max(5,Math.min(95,s.cpu+Math.floor(Math.random()*11)-5))}); const avg=Math.round(servers.reduce((a,s)=>a+s.cpu,0)/servers.length); document.getElementById('cpuStat').innerText=avg+'%'; if(document.getElementById('dashboard').style.display==='block') renderServers();},2000);
+renderPlans(); renderServers();
+</script>
+</body>
+</html>
