@@ -1,176 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tcloud - Cloud Servers, Done Right</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
 body{background:#050a1f;color:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:#070d2a;position:sticky;top:0;z-index:10}
-.logo{font-size:26px;font-weight:900} .logo span{color:#00d4ff}
-nav a{color:#ccc;text-decoration:none;margin:0 14px;font-size:14px}
-.btn{background:#00d4ff;color:#000;padding:11px 20px;border-radius:999px;font-weight:800;border:none;cursor:pointer;text-decoration:none;display:inline-block}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:#070d2a;position:sticky;top:0;z-index:10}
+.logo{font-size:26px;font-weight:900}.logo span{color:#00d4ff}
+nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;cursor:pointer}
+.btn{background:#00d4ff;color:#000;padding:11px 20px;border-radius:999px;font-weight:800;border:none;cursor:pointer}
 .btn-outline{background:transparent;color:#fff;border:1px solid #333;padding:11px 20px;border-radius:999px;cursor:pointer}
-.hero{text-align:center;padding:70px 5% 30px}
-.hero h1{font-size:48px;line-height:1.1} .hero h1 span{color:#00d4ff}
-.hero p{color:#aab;margin:18px auto;max-width:650px;line-height:1.6}
-.badges span{background:#0e1a45;padding:8px 14px;border-radius:999px;font-size:13px;margin:4px;display:inline-block}
-section{padding:40px 5%}
-h2{text-align:center;font-size:32px;margin-bottom:8px} .sub{text-align:center;color:#aab;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{background:#0b1438;border:1px solid #1e2f66;border-radius:18px;padding:22px;position:relative}
-.card.pop{border:2px solid #00d4ff;box-shadow:0 0 30px #00d4ff33}
-.pop-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#00d4ff;color:#000;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px}
-.card h3{font-size:20px} .card .use{color:#aab;font-size:13px;margin:6px 0 12px}
-.price{font-size:34px;font-weight:900} .price small{font-size:14px;color:#aab;text-decoration:line-through}
-.promo{color:#00d4ff;font-size:13px;margin:4px 0 12px}
-.card ul{list-style:none;color:#cdd;font-size:14px;line-height:1.9;margin-bottom:16px}
-.card ul li:before{content:"✓ ";color:#00d4ff}
-.card .btn{width:100%;text-align:center}
-.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-.feat{background:#0b1438;padding:20px;border-radius:16px}
-/* Dashboard */
-#dashboard{display:none}
-.dash-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:20px 0}
-.stat{background:#0b1438;padding:18px;border-radius:16px} .stat b{font-size:26px}
-.server{background:#0b1438;border:1px solid #1e2f66;border-radius:16px;padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block} .on{background:#00ff88} .off{background:#ff4444}
-select,input{padding:11px;border-radius:10px;border:1px solid #333;background:#0b1438;color:#fff;width:100%;margin:8px 0}
-.modal{background:#0b1438;border:1px solid #1e2f66;border-radius:18px;padding:22px;margin:20px 0}
-footer{text-align:center;padding:30px;color:#777;font-size:13px}
-@media(max-width:600px){.hero h1{font-size:34px} nav{display:none}}
+.btn-red{background:#ff4444;color:#fff;padding:8px 14px;border-radius:999px;border:none;cursor:pointer;font-size:12px}
+.hero{text-align:center;padding:50px 5% 20px}.hero h1{font-size:44px}.hero h1 span{color:#00d4ff}.hero p{color:#aab;margin:14px auto;max-width:650px}
+section{padding:30px 5%} h2{text-align:center;font-size:28px}.sub{text-align:center;color:#aab;margin:10px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:#0b1438;border:1px solid #1e2f66;border-radius:16px;padding:18px}.card.pop{border:2px solid #00d4ff}
+.price{font-size:30px;font-weight:900}.price small{font-size:12px;color:#aab;text-decoration:line-through}.promo{color:#00d4ff;font-size:12px}
+.card ul{list-style:none;color:#cdd;font-size:14px;line-height:1.8;margin:10px 0}.card .btn{width:100%}
+input,select{padding:12px;border-radius:10px;border:1px solid #333;background:#0b1438;color:#fff;width:100%;margin:7px 0}
+.box{background:#0b1438;border:1px solid #1e2f66;border-radius:16px;padding:18px;margin:12px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0}.stat{background:#0b1438;padding:16px;border-radius:16px}.stat b{font-size:22px}
+.server{background:#0b1438;border:1px solid #1e2f66;border-radius:16px;padding:14px;margin-bottom:10px}
+.auth-wrap{max-width:430px;margin:30px auto;background:#0b1438;padding:24px;border-radius:20px;border:1px solid #1e2f66}
+.tabs{display:flex;gap:8px}.tabs button{flex:1;padding:10px;border-radius:999px;border:1px solid #333;background:transparent;color:#fff;cursor:pointer}.tabs button.active{background:#00d4ff;color:#000;font-weight:800}
+code{background:#000;padding:3px 8px;border-radius:6px;color:#00d4ff;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:10px;border-bottom:1px solid #1e2f66;text-align:left} th{color:#00d4ff}
+footer{text-align:center;padding:25px;color:#777;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:30px} nav{display:none}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">T<span>cloud</span></div>
-<nav><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('home')">Pricing</a><a href="#" onclick="showPage('dashboard')">Dashboard</a></nav>
-<div><button class="btn-outline" onclick="showPage('dashboard')">Login</button> <button class="btn" onclick="showPage('dashboard')">Dashboard →</button></div>
+<nav><a onclick="go('home')">Home</a><a onclick="go('dashboard')">Dashboard</a><a onclick="go('admin')">Admin</a><a onclick="go('auth')">Login</a></nav>
+<div><span id="userBadge" style="font-size:13px;color:#00d4ff"></span> <button class="btn-outline" onclick="go('auth')">Login</button> <button class="btn" onclick="go('dashboard')">Dashboard →</button></div>
 </header>
 
-<!-- HOME + PRICING -->
-<div id="home">
-<div class="hero">
-<h1>Cloud Servers, Done Right.<br><span>From $2.98/mo, in 60 seconds.</span></h1>
-<p>AMD EPYC, pure NVMe, 40 Gbps uplink, dedicated IPv4. 13 regions across 4 continents. 99.95% uptime SLA. 14-day money-back.</p>
-<div><button class="btn" onclick="showPage('dashboard')">Deploy Now →</button> <button class="btn-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Pricing</button></div>
-<div class="badges" style="margin-top:20px"><span>⚡ 60s Deploy</span><span>🌍 13 Regions</span><span>💾 NVMe</span><span>🛡️ 99.95% Uptime</span></div>
+<div id="page-home">
+<div class="hero"><h1>Cloud Servers, Done Right.<br><span>From $2.98/mo, in 60 seconds.</span></h1><p>AMD EPYC, NVMe, 40 Gbps. 13 regions. Powered by Hetzner Cloud. 20% above Cloudzy pricing.</p><div><button class="btn" onclick="go('auth')">Create Account →</button></div><p style="font-size:13px;color:#00ff88;margin-top:10px">● LIVE • Hetzner Backend: <span id="modeLabel">Checking...</span></p></div>
+<section><h2>All 10 Tcloud Plans</h2><p class="sub">Promo price big, regular crossed out.</p><div class="grid" id="plans"></div></section>
 </div>
 
-<section id="pricing">
-<h2>Pay for what you use. That's it.</h2>
-<p class="sub">Hourly, monthly, or yearly. No egress fees. No commitments. Tcloud Pricing - 20% above Cloudzy base.</p>
-<div class="grid" id="plans"></div>
-</section>
+<div id="page-auth" style="display:none">
+<div class="auth-wrap">
+<h2 style="text-align:left">Welcome to Tcloud</h2>
+<div class="tabs"><button id="tab-reg" class="active" onclick="switchAuth('reg')">Register</button><button id="tab-login" onclick="switchAuth('login')">Login</button></div>
+<div id="regForm"><input id="regUser" placeholder="Username e.g. temi_01"><input id="regEmail" placeholder="Email"><input id="regPass" type="password" placeholder="Password min 4 chars"><button class="btn" style="width:100%" onclick="register()">Create Account →</button></div>
+<div id="loginForm" style="display:none"><input id="loginUser" placeholder="Username"><input id="loginPass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="login()">Login →</button><p style="text-align:center;margin-top:10px"><a style="color:#00d4ff;cursor:pointer;font-size:13px" onclick="showForgot()">Forgot Password?</a> • <a style="color:#ffaa00;cursor:pointer;font-size:13px" onclick="go('admin')">Admin Login</a></p><p id="loginMsg" style="color:#ff7777;font-size:13px"></p>
+<div id="forgotBox" style="display:none;border-top:1px solid #333;margin-top:14px;padding-top:14px"><h3>Reset Password</h3><input id="fpUser" placeholder="Your Username"><input id="fpEmail" placeholder="Your Email"><input id="fpNew" type="password" placeholder="New Password"><button class="btn" style="width:100%" onclick="resetPassword()">Reset My Password →</button><p id="fpMsg" style="font-size:13px;margin-top:8px"></p></div>
+</div>
+</div>
+</div>
 
+<div id="page-dashboard" style="display:none">
 <section>
-<h2>Why Tcloud?</h2>
-<div class="features" style="margin-top:20px">
-<div class="feat"><h3>⚡ 60s Provisioning</h3><p style="color:#aab;font-size:14px;margin-top:8px">Your server is live in 60 seconds, not hours.</p></div>
-<div class="feat"><h3>💪 AMD EPYC + DDR5</h3><p style="color:#aab;font-size:14px;margin-top:8px">Pure NVMe + 40 Gbps uplink on every plan.</p></div>
-<div class="feat"><h3>🌍 13 Global Regions</h3><p style="color:#aab;font-size:14px;margin-top:8px">USA, Germany, Netherlands, Singapore, UK, France & more.</p></div>
-<div class="feat"><h3>🛡️ 14-Day Money-Back</h3><p style="color:#aab;font-size:14px;margin-top:8px">Try risk-free. Full refund if you don't love it.</p></div>
-</div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap"><div><h2 style="text-align:left">Dashboard 👋</h2><p style="color:#aab">Logged in as <b id="dashUser" style="color:#00d4ff"></b></p></div><div><button class="btn" onclick="document.getElementById('deployBox').style.display='block'">+ Deploy Server</button> <button class="btn-outline" onclick="logout()">Logout</button></div></div>
+<div class="stat-grid"><div class="stat"><div>Balance</div><b id="balance">$0</b></div><div class="stat"><div>My Servers</div><b id="serverCount">0</b></div><div class="stat"><div>Live CPU</div><b id="cpuStat">0%</b></div><div class="stat"><div>Backend</div><b style="font-size:14px" id="hetzStatus">Checking...</b></div></div>
+<div id="deployBox" class="box" style="display:none"><h3>Deploy New Server</h3><select id="planSelect"></select><select id="locSelect"><option value="fsn1">Germany - Falkenstein (fsn1)</option><option value="nbg1">Germany - Nuremberg (nbg1)</option><option value="hel1">Finland - Helsinki (hel1)</option><option value="ash">USA - Ashburn (ash)</option><option value="hil">USA - Hillsboro (hil)</option><option value="sin">Singapore (sin)</option></select><select id="osSelect"><option>Ubuntu 24.04</option><option>Debian 12</option><option>AlmaLinux 9</option><option>Windows Server 2022</option></select><button class="btn" onclick="deployServer()">Deploy →</button><p id="deployMsg" style="font-size:13px;margin-top:8px"></p></div>
+<h3 style="margin:14px 0">My Servers</h3><div id="serverList"></div><div id="detailBox"></div>
+<div class="box"><h3>Add Funds</h3><input id="fundAmount" type="number" placeholder="Amount e.g. 50"><button class="btn" onclick="addFunds()">Add Funds</button></div>
 </section>
 </div>
 
-<!-- DASHBOARD -->
-<div id="dashboard">
+<div id="page-admin" style="display:none">
 <section>
-<div class="dash-head"><div><h2 style="text-align:left">Live Dashboard 👋</h2><p style="color:#aab">Welcome back, Temi • <span style="color:#00ff88">● All Systems Operational</span></p></div><button class="btn" onclick="document.getElementById('deployBox').style.display='block'">+ Deploy New Server</button></div>
-
-<div class="stat-grid">
-<div class="stat"><div style="color:#aab">Balance</div><b id="balance">$124.50</b><div style="color:#00d4ff;font-size:13px">+ Add Funds</div></div>
-<div class="stat"><div style="color:#aab">Active Servers</div><b id="serverCount">3</b><div style="color:#aab;font-size:13px">2 Running • 1 Stopped</div></div>
-<div class="stat"><div style="color:#aab">Avg CPU</div><b id="cpuStat">42%</b><div style="color:#aab;font-size:13px">Live • Updates every 2s</div></div>
-<div class="stat"><div style="color:#aab">Bandwidth Used</div><b>1.2 TB</b><div style="color:#aab;font-size:13px">of 12 TB</div></div>
-</div>
-
-<div id="deployBox" class="modal" style="display:none">
-<h3>Deploy New Server</h3>
-<label>Choose Plan</label><select id="planSelect"></select>
-<label>Location</label><select id="locSelect"><option>USA - New York</option><option>Germany - Frankfurt</option><option>Netherlands - Amsterdam</option><option>Singapore</option><option>UK - London</option><option>France - Paris</option><option>Canada - Toronto</option></select>
-<label>OS</label><select id="osSelect"><option>Ubuntu 24.04</option><option>Debian 12</option><option>AlmaLinux 9</option><option>Rocky Linux 9</option><option>Windows Server 2022</option></select>
-<button class="btn" style="margin-top:10px" onclick="deployServer()">Deploy Server — Pay Now →</button>
-</div>
-
-<h3 style="margin:18px 0">Your Servers</h3>
-<div id="serverList"></div>
-
-<div class="modal">
-<h3>💳 Add Funds</h3>
-<p style="color:#aab;font-size:14px">Pay with Card, Paystack, Flutterwave or Crypto.</p>
-<input id="fundAmount" type="number" placeholder="Amount e.g. 50">
-<button class="btn" onclick="addFunds()">Add Funds</button>
+<div class="box"><h2 style="text-align:left">🔐 Admin Login</h2><p style="color:#aab;font-size:13px">Admin: admin / Mikkymouses</p><input id="adminUser" placeholder="Admin Username"><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn" onclick="adminLogin()">Enter Admin Panel →</button><p id="adminMsg" style="color:#ff7777;font-size:13px"></p></div>
+<div id="adminPanel" style="display:none">
+<div class="stat-grid"><div class="stat"><div>Total Users</div><b id="aUsers">0</b></div><div class="stat"><div>Total Servers</div><b id="aServers">0</b></div><div class="stat"><div>Total Revenue</div><b id="aRevenue">$0</b></div><div class="stat"><div>Hetzner</div><b style="font-size:14px;color:#ffaa00">Add Card + €20+ Credit</b></div></div>
+<h3>All Users</h3><div class="box" style="overflow-x:auto"><table><thead><tr><th>Username</th><th>Email</th><th>Balance</th><th>Servers</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminUsers"></tbody></table></div>
+<h3>All Servers</h3><div class="box" style="overflow-x:auto"><table><thead><tr><th>Owner</th><th>Server</th><th>IP</th><th>Login</th><th>Plan</th><th>Action</th></tr></thead><tbody id="adminServers"></tbody></table></div>
+<button class="btn-outline" onclick="adminLogout()">Logout Admin</button>
 </div>
 </section>
 </div>
 
-<footer>Tcloud © 2026 • 13 Regions • 99.95% Uptime • support@tcloud.com<br>Cloud Servers, Done Right.</footer>
+<footer>Tcloud © 2026 • Powered by Hetzner Cloud • Admin: admin / Mikkymouses</footer>
 
 <script>
+// ===== CONFIG - CHANGE THIS TO YOUR RENDER BACKEND URL AFTER DEPLOY =====
+const HETZNER_BACKEND_URL = "https://tcloud-backend.onrender.com"; // <-- CHANGE THIS to your real Render URL
+// ==========================================================================
 const plans=[
-{name:"512 MB",use:"Sandbox • Side projects",regular:5.94,promo:2.98,cpu:"1 vCPU @ EPYC",ram:"512 MB DDR5",disk:"20 GB NVMe",bw:"1 TB • 40 Gbps"},
-{name:"1 GB",use:"Solo dev • Lightweight apps",regular:8.34,promo:4.18,cpu:"1 vCPU @ EPYC",ram:"1 GB DDR5",disk:"25 GB NVMe",bw:"1 TB • 40 Gbps"},
-{name:"2 GB",use:"Small team • Production apps",regular:17.94,promo:8.98,cpu:"1 vCPU @ EPYC",ram:"2 GB DDR5",disk:"60 GB NVMe",bw:"3 TB • 40 Gbps"},
-{name:"4 GB",use:"Active workload • Default pick",regular:34.74,promo:17.38,cpu:"2 vCPU @ EPYC",ram:"4 GB DDR5",disk:"120 GB NVMe",bw:"5 TB • 40 Gbps",pop:true},
-{name:"8 GB",use:"Production • Heavier traffic",regular:63.54,promo:31.78,cpu:"4 vCPU @ EPYC",ram:"8 GB DDR5",disk:"240 GB NVMe",bw:"7 TB • 40 Gbps"},
-{name:"12 GB",use:"Growing business",regular:83.94,promo:41.98,cpu:"6 vCPU @ EPYC",ram:"12 GB DDR5",disk:"360 GB NVMe",bw:"9 TB • 40 Gbps"},
-{name:"16 GB",use:"High traffic apps",regular:119.94,promo:59.98,cpu:"8 vCPU @ EPYC",ram:"16 GB DDR5",disk:"480 GB NVMe",bw:"12 TB • 40 Gbps"},
-{name:"24 GB",use:"Enterprise workload",regular:167.94,promo:83.98,cpu:"12 vCPU @ EPYC",ram:"24 GB DDR5",disk:"720 GB NVMe",bw:"15 TB • 40 Gbps"},
-{name:"32 GB",use:"Heavy DB / AI",regular:263.94,promo:132.00,cpu:"16 vCPU @ EPYC",ram:"32 GB DDR5",disk:"960 GB NVMe",bw:"20 TB • 40 Gbps"},
-{name:"64 GB",use:"Maximum power",regular:479.94,promo:240.00,cpu:"32 vCPU @ EPYC",ram:"64 GB DDR5",disk:"1920 GB NVMe",bw:"30 TB • 40 Gbps"},
+{name:"512 MB",regular:5.94,promo:2.98,detail:"1 vCPU • 512 MB DDR5 • 20 GB NVMe • 1 TB"},
+{name:"1 GB",regular:8.34,promo:4.18,detail:"1 vCPU • 1 GB DDR5 • 25 GB NVMe • 1 TB"},
+{name:"2 GB",regular:17.94,promo:8.98,detail:"1 vCPU • 2 GB DDR5 • 60 GB NVMe • 3 TB"},
+{name:"4 GB",regular:34.74,promo:17.38,detail:"2 vCPU • 4 GB DDR5 • 120 GB NVMe • 5 TB",pop:true},
+{name:"8 GB",regular:63.54,promo:31.78,detail:"4 vCPU • 8 GB DDR5 • 240 GB NVMe • 7 TB"},
+{name:"12 GB",regular:83.94,promo:41.98,detail:"6 vCPU • 12 GB DDR5 • 360 GB NVMe • 9 TB"},
+{name:"16 GB",regular:119.94,promo:59.98,detail:"8 vCPU • 16 GB DDR5 • 480 GB NVMe • 12 TB"},
+{name:"24 GB",regular:167.94,promo:83.98,detail:"12 vCPU • 24 GB DDR5 • 720 GB NVMe • 15 TB"},
+{name:"32 GB",regular:263.94,promo:132.00,detail:"16 vCPU • 32 GB DDR5 • 960 GB NVMe • 20 TB"},
+{name:"64 GB",regular:479.94,promo:240.00,detail:"32 vCPU • 64 GB DDR5 • 1920 GB NVMe • 30 TB"},
 ];
-let balance=124.50;
-let servers=[
-{id:1,name:"tcloud-web-01",plan:"4 GB",ip:"185.22.101.14",loc:"Germany - Frankfurt",os:"Ubuntu 24.04",status:"Running",cpu:42},
-{id:2,name:"tcloud-bot-01",plan:"2 GB",ip:"45.12.88.201",loc:"USA - New York",os:"Debian 12",status:"Running",cpu:28},
-{id:3,name:"tcloud-db-01",plan:"8 GB",ip:"103.44.90.77",loc:"Singapore",os:"Ubuntu 24.04",status:"Stopped",cpu:0},
-];
-function renderPlans(){
-document.getElementById('plans').innerHTML=plans.map((p,i)=>`
-<div class="card ${p.pop?'pop':''}">${p.pop?'<div class="pop-tag">MOST POPULAR</div>':''}
-<h3>${p.name} DDR5</h3><div class="use">${p.use}</div>
-<div class="price">$${p.promo.toFixed(2)}<small>/mo</small></div>
-<div class="promo">$${p.regular.toFixed(2)}/mo regular • Save 50% first month</div>
-<ul><li>${p.cpu}</li><li>${p.ram}</li><li>${p.disk}</li><li>${p.bw}</li><li>Dedicated IPv4 + IPv6</li><li>Root SSH • KVM</li></ul>
-<button class="btn" onclick="buyPlan(${i})">Deploy Now →</button><p style="text-align:center;color:#777;font-size:12px;margin-top:8px">14-day money-back</p></div>`).join('');
-document.getElementById('planSelect').innerHTML=plans.map((p,i)=>`<option value="${i}">${p.name} - $${p.promo.toFixed(2)}/mo (Reg $${p.regular.toFixed(2)})</option>`).join('');
+const ADMIN_USER="admin"; const ADMIN_PASS="Mikkymouses";
+function getUsers(){return JSON.parse(localStorage.getItem('tcloud_users')||'{}')} function saveUsers(u){localStorage.setItem('tcloud_users',JSON.stringify(u))}
+function currentUser(){return localStorage.getItem('tcloud_current')} function userData(){return getUsers()[currentUser()]} function saveUserData(d){const u=getUsers(); u[currentUser()]=d; saveUsers(u);}
+function genPass(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$'; let s='Tcloud@'; for(let i=0;i<8;i++) s+=c[Math.floor(Math.random()*c.length)]; return s;}
+function switchAuth(t){document.getElementById('regForm').style.display=t==='reg'?'block':'none';document.getElementById('loginForm').style.display=t==='login'?'block':'none';document.getElementById('tab-reg').className=t==='reg'?'active':'';document.getElementById('tab-login').className=t==='login'?'active':'';}
+function showForgot(){document.getElementById('forgotBox').style.display='block';}
+function register(){const u=document.getElementById('regUser').value.trim().toLowerCase(); const e=document.getElementById('regEmail').value.trim(); const p=document.getElementById('regPass').value; if(!u||!e||!p||p.length<4){alert('Fill all, password min 4');return;} const users=getUsers(); if(users[u]||u==='admin'){alert('Username taken');return;} const ip='185.'+Math.floor(Math.random()*200)+'.'+Math.floor(Math.random()*200)+'.'+Math.floor(Math.random()*200); const pass=genPass(); users[u]={username:u,email:e,password:p,balance:20,servers:[{id:1,name:u+'-starter-01',plan:'1 GB',ip:ip,loc:'Germany - Falkenstein',os:'Ubuntu 24.04',status:'Running',cpu:18,rootUser:'root',vpsPass:pass,ssh:'ssh root@'+ip,created:new Date().toLocaleString(),suspended:false}],suspended:false}; saveUsers(users); localStorage.setItem('tcloud_current',u); alert('Welcome '+u+'! $20 bonus + FREE Starter server added.'); go('dashboard');}
+function login(){const u=document.getElementById('loginUser').value.trim().toLowerCase(); const p=document.getElementById('loginPass').value; const users=getUsers(); if(!users[u]||users[u].password!==p){document.getElementById('loginMsg').innerText='Wrong username or password.';return;} if(users[u].suspended){document.getElementById('loginMsg').innerText='⛔ Account suspended by Admin.';return;} localStorage.setItem('tcloud_current',u); go('dashboard');}
+function resetPassword(){const u=document.getElementById('fpUser').value.trim().toLowerCase(); const e=document.getElementById('fpEmail').value.trim(); const np=document.getElementById('fpNew').value; const users=getUsers(); if(!users[u]||users[u].email!==e){document.getElementById('fpMsg').innerText='❌ Username + Email do not match.';document.getElementById('fpMsg').style.color='#ff7777';return;} if(!np||np.length<4){document.getElementById('fpMsg').innerText='New password min 4 chars.';return;} users[u].password=np; saveUsers(users); document.getElementById('fpMsg').innerText='✅ Password reset! Now login with new password.'; document.getElementById('fpMsg').style.color='#00ff88';}
+function logout(){localStorage.removeItem('tcloud_current'); go('auth');}
+function adminLogin(){const u=document.getElementById('adminUser').value.trim(); const p=document.getElementById('adminPass').value; if(u!==ADMIN_USER||p!==ADMIN_PASS){document.getElementById('adminMsg').innerText='Wrong admin login.';return;} localStorage.setItem('tcloud_admin','yes'); document.getElementById('adminPanel').style.display='block'; renderAdmin();}
+function adminLogout(){localStorage.removeItem('tcloud_admin'); document.getElementById('adminPanel').style.display='none'; go('home');}
+function renderAdmin(){const users=getUsers(); let totalServers=0; Object.values(users).forEach(u=>{totalServers+=u.servers.length}); document.getElementById('aUsers').innerText=Object.keys(users).length; document.getElementById('aServers').innerText=totalServers; document.getElementById('aRevenue').innerText='$'+(totalServers*20).toFixed(2); document.getElementById('adminUsers').innerHTML=Object.values(users).map(u=>`<tr><td>@${u.username}</td><td>${u.email}</td><td>$${u.balance.toFixed(2)}</td><td>${u.servers.length}</td><td>${u.suspended?'⛔ Suspended':'✅ Active'}</td><td><button class="btn-outline" onclick="adminAddFunds('${u.username}')">+ $20</button> <button class="btn-red" onclick="toggleSuspend('${u.username}')">${u.suspended?'Un-suspend':'Suspend'}</button></td></tr>`).join('')||'<tr><td colspan=6>No users</td></tr>'; let rows=''; Object.values(users).forEach(u=>{u.servers.forEach(s=>{rows+=`<tr><td>@${u.username}</td><td>${s.name}</td><td>${s.ip}</td><td>root / ${s.vpsPass}<br><code>${s.ssh}</code></td><td>${s.plan}</td><td><button class="btn-red" onclick="adminDeleteServer('${u.username}',${s.id})">Delete</button></td></tr>`})}); document.getElementById('adminServers').innerHTML=rows||'<tr><td colspan=6>No servers</td></tr>';}
+function adminAddFunds(u){const users=getUsers(); users[u].balance+=20; saveUsers(users); renderAdmin(); alert('+$20 to @'+u);}
+function toggleSuspend(u){const users=getUsers(); users[u].suspended=!users[u].suspended; saveUsers(users); renderAdmin();}
+function adminDeleteServer(u,id){if(!confirm('Delete server?')) return; const users=getUsers(); users[u].servers=users[u].servers.filter(s=>s.id!==id); saveUsers(users); renderAdmin();}
+function go(page){['home','auth','dashboard','admin'].forEach(p=>document.getElementById('page-'+p).style.display=p===page?'block':'none'); if(page==='dashboard'&&!currentUser()){alert('Login first');go('auth');return;} if(page==='dashboard')renderDashboard(); if(page==='admin'&&localStorage.getItem('tcloud_admin')){document.getElementById('adminPanel').style.display='block';renderAdmin();} const u=currentUser(); document.getElementById('userBadge').innerText=u?'@'+u:''; if(u)document.getElementById('dashUser').innerText='@'+u; window.scrollTo(0,0);}
+function renderPlans(){document.getElementById('plans').innerHTML=plans.map((p,i)=>`<div class="card ${p.pop?'pop':''}"><h3>${p.name} DDR5</h3><div class="price">$${p.promo.toFixed(2)}<small>/mo</small></div><div class="promo">$${p.regular.toFixed(2)}/mo regular</div><ul><li>${p.detail}</li><li>Dedicated IPv4 + IPv6</li><li>40 Gbps • Root SSH</li></ul><button class="btn" onclick="buyPlan(${i})">Deploy Now →</button></div>`).join(''); document.getElementById('planSelect').innerHTML=plans.map((p,i)=>`<option value="${i}">${p.name} - $${p.promo.toFixed(2)}/mo</option>`).join('');}
+function renderDashboard(){const d=userData(); if(!d)return; document.getElementById('balance').innerText='$'+d.balance.toFixed(2); document.getElementById('serverCount').innerText=d.servers.length; document.getElementById('serverList').innerHTML=d.servers.map(s=>`<div class="server"><b>${s.name}</b> • ${s.status} • ${s.plan} • ${s.ip} • CPU ${s.cpu}%<br><button class="btn-outline" onclick="showDetail(${s.id})">View Login Details</button> <button class="btn-outline" onclick="toggleServer(${s.id})">${s.status==='Running'?'Stop':'Start'}</button></div>`).join('');}
+function showDetail(id){const d=userData(); const s=d.servers.find(x=>x.id===id); document.getElementById('detailBox').innerHTML=`<div class="box" style="border:2px solid #00d4ff"><h3>🔐 VPS Details — ${s.name}</h3><p style="line-height:2;font-size:14px">Owner: @${d.username}<br>IP: <code>${s.ip}</code><br>Username: <code>root</code><br>Password: <code>${s.vpsPass}</code><br>SSH: <code>${s.ssh}</code><br>OS: ${s.os} • Location: ${s.loc}</p><p style="font-size:12px;color:#ffaa00">If Backend is connected + Hetzner has balance, this is a REAL IP. If not, it's Demo.</p></div>`;}
+function buyPlan(i){if(!currentUser()){alert('Create account first');go('auth');return;} go('dashboard'); document.getElementById('deployBox').style.display='block'; document.getElementById('planSelect').value=i;}
+async function deployServer(){const d=userData(); const idx=document.getElementById('planSelect').value; const p=plans[idx]; if(d.balance<p.promo){alert('Not enough balance. Add funds.');return;} document.getElementById('deployMsg').innerText='⏳ Creating server... please wait...';
+try{
+const res=await fetch(HETZNER_BACKEND_URL+'/create-server',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:d.username,plan:p.name,location:document.getElementById('locSelect').value,os:document.getElementById('osSelect').value})});
+const data=await res.json();
+if(data.error){document.getElementById('deployMsg').innerText='❌ Hetzner Error: '+data.error+' — Check Hetzner Balance / Card.'; return;}
+d.balance-=p.promo; const s={id:Date.now(),name:d.username+'-'+p.name.replace(' ','').toLowerCase()+'-'+(d.servers.length+1),plan:p.name,ip:data.ip,loc:document.getElementById('locSelect').selectedOptions[0].text,os:document.getElementById('osSelect').value,status:'Running',cpu:12,rootUser:'root',vpsPass:data.password,ssh:'ssh root@'+data.ip,created:new Date().toLocaleString()}; d.servers.push(s); saveUserData(d); renderDashboard(); showDetail(s.id); document.getElementById('deployMsg').innerText='✅ REAL Server Created! IP: '+data.ip; alert('✅ REAL Server Live!\nIP: '+data.ip+'\nPassword: '+data.password);
+}catch(e){document.getElementById('deployMsg').innerText='❌ Backend not connected: '+e.message+' — Deploying in Demo Mode instead.'; d.balance-=p.promo; const ip='185.'+Math.floor(Math.random()*200)+'.'+Math.floor(Math.random()*200)+'.'+Math.floor(Math.random()*200); const pass=genPass(); const s={id:Date.now(),name:d.username+'-demo-'+(d.servers.length+1),plan:p.name,ip:ip,loc:'Demo',os:document.getElementById('osSelect').value,status:'Running',cpu:12,rootUser:'root',vpsPass:pass,ssh:'ssh root@'+ip,created:new Date().toLocaleString()}; d.servers.push(s); saveUserData(d); renderDashboard(); showDetail(s.id);}
 }
-function renderServers(){
-document.getElementById('serverList').innerHTML=servers.map(s=>`
-<div class="server"><div><b>${s.name}</b> <span class="dot ${s.status==='Running'?'on':'off'}"></span> ${s.status}<br><span style="color:#aab;font-size:13px">${s.plan} • ${s.os} • ${s.loc} • IP: ${s.ip} • CPU: ${s.cpu}%</span></div>
-<div><button class="btn-outline" onclick="toggleServer(${s.id})">${s.status==='Running'?'Stop':'Start'}</button> <button class="btn-outline" onclick="restartServer(${s.id})">Restart</button></div></div>`).join('');
-document.getElementById('serverCount').innerText=servers.length;
-document.getElementById('balance').innerText='$'+balance.toFixed(2);
-}
-function showPage(p){
-document.getElementById('home').style.display=p==='home'?'block':'none';
-document.getElementById('dashboard').style.display=p==='dashboard'?'block':'none';
-window.scrollTo(0,0);
-}
-function buyPlan(i){
-alert('You selected Tcloud '+plans[i].name+' - $'+plans[i].promo.toFixed(2)+'/mo first month (Regular $'+plans[i].regular.toFixed(2)+')\n\nGoing to Dashboard to complete deploy...');
-showPage('dashboard'); document.getElementById('deployBox').style.display='block'; document.getElementById('planSelect').value=i;
-}
-function deployServer(){
-const idx=document.getElementById('planSelect').value; const p=plans[idx];
-if(balance < p.promo){alert('Not enough balance! Please Add Funds first.'); return;}
-balance-=p.promo;
-const loc=document.getElementById('locSelect').value; const os=document.getElementById('osSelect').value;
-const ip='185.'+Math.floor(Math.random()*200)+'.'+Math.floor(Math.random()*200)+'.'+Math.floor(Math.random()*200);
-servers.push({id:Date.now(),name:'tcloud-new-'+(servers.length+1),plan:p.name,ip:ip,loc:loc,os:os,status:'Running',cpu:12});
-renderServers(); alert('✅ Success! Your '+p.name+' server is deploying in '+loc+'\nIP: '+ip+'\nIt will be live in 60 seconds.');
-document.getElementById('deployBox').style.display='none';
-}
-function toggleServer(id){const s=servers.find(x=>x.id===id); s.status=s.status==='Running'?'Stopped':'Running'; s.cpu=s.status==='Running'?Math.floor(Math.random()*60)+10:0; renderServers();}
-function restartServer(id){alert('Restarting server... It will be back in 30 seconds.');}
-function addFunds(){const v=parseFloat(document.getElementById('fundAmount').value); if(!v||v<=0){alert('Enter amount');return;} balance+=v; renderServers(); alert('✅ $'+v.toFixed(2)+' added! New balance: $'+balance.toFixed(2));}
-setInterval(()=>{servers.forEach(s=>{if(s.status==='Running') s.cpu=Math.max(5,Math.min(95,s.cpu+Math.floor(Math.random()*11)-5))}); const avg=Math.round(servers.reduce((a,s)=>a+s.cpu,0)/servers.length); document.getElementById('cpuStat').innerText=avg+'%'; if(document.getElementById('dashboard').style.display==='block') renderServers();},2000);
-renderPlans(); renderServers();
+function toggleServer(id){const d=userData(); const s=d.servers.find(x=>x.id===id); s.status=s.status==='Running'?'Stopped':'Running'; saveUserData(d); renderDashboard();}
+function addFunds(){const v=parseFloat(document.getElementById('fundAmount').value); if(!v||v<=0){alert('Enter amount');return;} const d=userData(); d.balance+=v; saveUserData(d); renderDashboard(); alert('+$'+v+' added');}
+async function checkBackend(){try{const r=await fetch(HETZNER_BACKEND_URL+'/health'); const j=await r.json(); document.getElementById('modeLabel').innerText='REAL LIVE - Backend Connected ✅'; document.getElementById('hetzStatus').innerText='REAL LIVE ✅';}catch(e){document.getElementById('modeLabel').innerText='Demo Mode - Backend Not Connected Yet'; document.getElementById('hetzStatus').innerText='Demo Mode';}}
+setInterval(()=>{const d=userData(); if(!d)return; d.servers.forEach(s=>{if(s.status==='Running')s.cpu=Math.max(5,Math.min(90,s.cpu+Math.floor(Math.random()*11)-5))}); saveUserData(d); if(document.getElementById('page-dashboard').style.display==='block')renderDashboard();},3000);
+renderPlans(); checkBackend();
 </script>
 </body>
-</html>
+  </html>
